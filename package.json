@@ -14,8 +14,10 @@
   "files": [
     "dist",
     "update",
+    "LICENSE",
     "README.md",
-    "LICENSE"
+    "SECURITY.md",
+    ".github/FUNDING.yml"
   ],
   "scripts": {
     "build": "tsc",
