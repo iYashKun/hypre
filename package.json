@@ -26,7 +26,8 @@
     "watch": "tsc --watch",
     "prepublishOnly": "npm run build",
     "upgrade": "npm version patch",
-    "publish": "git push origin dev --follow-tags"
+    "push-release": "git push origin HEAD --follow-tags",
+    "release": "npm run upgrade && npm run push-release"
   },
   "dependencies": {
     "chokidar": "^6.0.0",
@@ -40,6 +41,10 @@
     "@types/picomatch": "^4.0.3"
   },
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iYashKun/hypre.git"
   }
 }
