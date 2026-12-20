@@ -5,6 +5,11 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag to publish (for example v0.3.7)
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -17,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.release_tag || github.ref }}
 
       - name: Setup Node for GitHub Packages
         uses: actions/setup-node@v7
@@ -32,8 +39,10 @@ jobs:
         run: npm run build
 
       - name: Verify release tag and executable
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.release_tag || github.ref_name }}
         run: |
-          node -e "const version = require('./package.json').version; if (process.env.GITHUB_REF_NAME !== 'v' + version) { console.error('Tag must match package.json version (' + version + ')'); process.exit(1); }"
+          node -e "const version = require('./package.json').version; if (process.env.RELEASE_TAG !== 'v' + version) { console.error('Release tag must match package.json version (' + version + ')'); process.exit(1); }"
           test -f dist/index.js
 
       - name: Verify npmjs publishing token
